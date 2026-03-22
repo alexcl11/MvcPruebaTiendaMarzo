@@ -1,0 +1,18 @@
+﻿
+<h2>Bienvenido a tu perfil, @Context.User.Identity.Name!</h2>
+
+<hr />
+
+<div class="card" style="width: 18rem;">
+    <div class="card-header">
+        Perfil de usuario
+    </div>
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item"><b>Id: </b>@Context.User.FindFirst(ClaimTypes.NameIdentifier).Value</li>
+        <li class="list-group-item"><b>Nombre: </b>@Context.User.Identity.Name</li>
+        <li class="list-group-item"><b>Apellidos: </b>@Context.User.FindFirst("Apellidos").Value</li>
+        <li class="list-group-item"><b>Email: </b>@Context.User.FindFirst("Email").Value</li>
+        <li class="list-group-item"><b>Rol: </b>@Context.User.FindFirst(ClaimTypes.Role).Value</li>
+
+    </ul>
+</div>

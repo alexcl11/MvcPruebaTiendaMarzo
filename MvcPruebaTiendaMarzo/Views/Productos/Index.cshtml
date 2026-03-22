@@ -1,0 +1,76 @@
+﻿@model IEnumerable<MvcPruebaTiendaMarzo.Models.Producto>
+
+@{
+    ViewData["Title"] = "Index";
+    List<Producto> carrito = (List<Producto>)ViewData["CARRITO"];
+}
+
+<h1>Productos</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Precio)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Precio)
+            </td>
+            <td>
+                <a 
+                asp-controller="Productos" 
+                asp-action="Detalles" 
+                asp-route-id="@item.IdProducto" 
+                class="btn btn-primary">
+                    Detalles
+                </a>
+                
+                @if (carrito == null)
+                {
+
+                    <a asp-controller="Productos"
+                        asp-action="Carrito"
+                        asp-route-id="@item.IdProducto"
+                        class="btn btn-success">
+                        Añadir al Carro
+                    </a>
+                }
+                else
+                {
+                    Producto producto = carrito.Find(p => p.IdProducto == item.IdProducto);
+                    if (producto != null)
+                    {                           
+                        <a asp-controller="Productos"
+                            asp-action="QuitarDelCarro"
+                            asp-route-id="@item.IdProducto"
+                            class="btn btn-success">
+                            Quitar del Carro
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Productos"
+                            asp-action="Carrito"
+                            asp-route-id="@item.IdProducto"
+                            class="btn btn-success">
+                            Añadir al Carro
+                        </a>
+                    }
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
